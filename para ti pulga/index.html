@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para ti, pulga</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(120deg, #ffb3c6, #ffe5ec);
+      color: #fff;
+      text-align: center;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .overlay {
+      background: rgba(0, 0, 0, 0.35);
+      min-height: 100vh;
+      padding: 50px 20px;
+      animation: fadeIn 2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-size: 3em;
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 1.2em;
+      max-width: 800px;
+      margin: 20px auto;
+      line-height: 1.6;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+      max-width: 1000px;
+      margin: 50px auto;
+    }
+
+    figure {
+      margin: 0;
+      animation: fadeIn 2s ease;
+    }
+
+    .gallery img {
+      width: 100%;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+      transition: transform 0.3s ease;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.05);
+    }
+
+    figcaption {
+      margin-top: 12px;
+      font-size: 1em;
+      font-style: italic;
+      color: #ffecec;
+    }
+
+    footer {
+      margin-top: 50px;
+      font-size: 0.9em;
+      opacity: 0.8;
+    }
+
+    .music-control {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: rgba(255,255,255,0.25);
+      padding: 10px 16px;
+      border-radius: 30px;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+    }
+  </style>
+</head>
+<body>
+
+  <audio id="music" autoplay loop>
+    <source src="Clairo - Pretty Girl.mp3" type="audio/mpeg" />
+  </audio>
+
+  <div class="overlay">
+    <h1>Para ti, pulga ❤️</h1>
+
+    <p>
+      Hola pulga, esta página ya la tenía hecha hace tiempo, no te la enviaba porque sentía que era mucho,
+      pero ahorita estás en un momento difícil y solo quiero que recuerdes que siempre estaré para ti.
+    </p>
+
+    <p>
+      Estos días que llevamos hablando han sido de los mejores. Tal vez hubo un tema que no tuvo que pasar,
+      pero te agradezco que no me dejaras. Me hubiera dolido bastante perderte.
+    </p>
+
+    <div class="gallery">
+      <figure>
+        <img src="foto1.jpeg" alt="Recuerdo 1">
+        <figcaption>Estoy muy feliz de haberte conocido, llegaste a mi vida cuando menos lo esperaba.</figcaption>
+      </figure>
+      <figure>
+        <img src="foto2.jpeg" alt="Recuerdo 2">
+        <figcaption>Tu forma de ser hace mis días más ligeros y mis sonrisas más sinceras.</figcaption>
+      </figure>
+      <figure>
+        <img src="foto3.jpeg" alt="Recuerdo 3">
+        <figcaption>Gracias por quedarte, incluso cuando las cosas no fueron fáciles.</figcaption>
+      </figure>
+      <figure>
+        <img src="foto4.jpeg" alt="Recuerdo 4">
+        <figcaption>Me encanta verte así, siendo tú, sin filtros y con esa magia tan tuya.</figcaption>
+      </figure>
+      <figure>
+        <img src="foto5.jpeg" alt="Recuerdo 5">
+        <figcaption>Quiero que sepas que aquí estoy, para cuidarte, apoyarte y quererte.</figcaption>
+      </figure>
+    </div>
+
+    <p>
+      Te ganaste un lugar en mi corazón y no me gusta verte así, decaída.
+      Solo quiero recordarte que te quiero como no tienes idea.
+      Aquí estoy para ti, pulga, hasta que te aburras de mí.
+    </p>
+
+    <footer>
+      Hecho con amor ✨
+    </footer>
+  </div>
+
+  <div class="music-control" onclick="toggleMusic()">🎵 Música</div>
+
+  <script>
+    const music = document.getElementById('music');
+    let playing = true;
+
+    function toggleMusic() {
+      if (playing) music.pause();
+      else music.play();
+      playing = !playing;
+    }
+  </script>
+
+</body>
+</html>
